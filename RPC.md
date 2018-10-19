@@ -101,7 +101,7 @@ methods at `rpc/setup.go#293`
     server.Register(blockOwner)
 ```
 
-rpc server starts to listen at `rpc/setup.go#172:
+rpc server starts to listen by code `rpc/setup.go#172:
    globalData.listener.Start`, the actual start of rpc is at
 `listener/multiListener.go#118: StartListening`.
 
