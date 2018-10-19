@@ -35,6 +35,7 @@ rpc is setup in the `command/bitmarkd/main.go#294:
    rpc.Initialise`. In this method, both rpc and https are
 initialized. This package has global data structure as following:
 
+```go
     type rpcData struct {
         sync.RWMutex // to allow locking
 
@@ -47,6 +48,7 @@ initialized. This package has global data structure as following:
         // set once during initialise
         initialised bool
     }
+```
 
 The `RWMutex` states for read/write data locking.
 
