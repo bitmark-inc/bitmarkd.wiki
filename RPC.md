@@ -27,9 +27,7 @@ commit `b013d5e`
 
 ## Initialization
 
-When `bitmarkd` starts, it parse user input arguments, read config
-file, start logger & background tasks & data storage & cache &
-network & payment service & peer background process & rpc.
+When `bitmarkd` starts, it does some initialization processes including rpc.
 
 rpc is setup in the `command/bitmarkd/main.go#294:
    rpc.Initialise`. In this method, both rpc and https are
