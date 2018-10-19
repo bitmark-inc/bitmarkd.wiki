@@ -10,7 +10,7 @@ Since the the GET APIs return sensitive information about the running node, you 
 
 ## POST /bitmarkd/rpc
 
-This is an HTTP interface for performing supported JSON RPC calls in bitmarkd. For the usage of JSON RPC calls, please refer to [Bitmarkd RPC](https://github.com/bitmark-inc/bitmarkd/tree/master/rpc).
+This is an HTTP interface for performing supported JSON RPC calls in bitmarkd. For the usage of JSON RPC calls, please refer to [Bitmarkd RPC](https://github.com/bitmark-inc/bitmarkd/wiki/RPC).
 
 ### Parameters
 
