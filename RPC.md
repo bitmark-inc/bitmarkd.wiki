@@ -54,6 +54,7 @@ The `RWMutex` states for read/write data locking.
 
 The rpc listeners are type of `MultiListener` include `channels`:
 
+```go
     type MultiListener struct {
         state            int32
         log              *logger.L
@@ -62,6 +63,7 @@ The rpc listeners are type of `MultiListener` include `channels`:
         limiter          *Limiter
         listeners        []*channel
     }
+```
 
 From `rpc/setup.go#113: initialiseRPC` it specifies the limit of rpc
 connection count by `maximum_connections` in configuration file.
@@ -71,22 +73,27 @@ connected by tcp protocol, and it also specifies the callback
 function in its last parameters. The `Callback` is a function at
 `rpc/server.go#28: Callback`.
 
+```go
     codec := jsonrpc.NewServerCodec(conn)
     defer codec.Close()
     server.ServeCodec(codec)
+```
 
 When running `server.ServeCodec`, it will use go native package
 `rpc/server.go#461: ServeCodec`, it parses request by
 `rpc/server.go#587: readRequestHeader`, service name and method name
 is determiined by last dot.
 
+```go
     dot := strings.LastIndex(req.ServiceMethod, ".")
     serviceName := req.ServiceMethod[:dot]
     methodName := req.ServiceMethod[dot+1:]
+```
 
 `rpc/setup.go#165: createRPCServer` registers all available rpc
 methods at `rpc/setup.go#293`
 
+```go
     server.Register(assets)
     server.Register(bitmark)
     server.Register(bitmarks)
@@ -94,16 +101,19 @@ methods at `rpc/setup.go#293`
     server.Register(node)
     server.Register(transaction)
     server.Register(blockOwner)
+```go
 
 rpc server starts to listen at `rpc/setup.go#172:
    globalData.listener.Start`, the actual start of rpc is at
 `listener/multiListener.go#118: StartListening`.
 
+```go
     address, err := net.ResolveTCPAddr(tcpVersion, listenAddress)
     // ...
     listeningSocket, err := net.ListenTCP(tcpVersion, address)
     // ...
     go server(&listener)
+```
 
 Last line starts a goroutine to run `server`,the source code at
 `listener/listener.go#157: server`.
@@ -130,8 +140,9 @@ using `openssl` to communicate.
 
 Also, it assumes `bitmarkd` is listening local port `2130`.
 
+```shell
     (echo -e '{"id":"1","method":"Bitmark.Provenance","params":[{"count":20,"txId":"2dc8770718b01f0205ad991bfb4c052f02677cff60e65d596e890cb6ed82c861"}]}'; sleep 0.5; echo ^c) | openssl s_client -connect 127.0.0.1:2130 -quiet
-
+```
 
 <a id="orga8399f5"></a>
 
