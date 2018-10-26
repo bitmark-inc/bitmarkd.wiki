@@ -229,12 +229,6 @@ method of `Run`.
         }
 ```
 
-    The format of ipv4/ipv6 incoming message as follows:
-
-    The format of receive message bytes as follows:
-
-    The format of event as follows:
-
 2.  Connector
 
     `connector` `Run` method is defined at `peer/connector.go#182: Run`, for
