@@ -298,10 +298,11 @@ of message with each 8 bytes long
 e.g. When register to another node, the command will be sent as
 follows:
 
+```
 0x52 => "R"
 0x74657374696e67 => "testing"
-9f5f6122d09c18bef1c9b96e773cf0b784198b70e4c3becbe4951d642ee4484c =>
-parameters depend by each command
+9f5f6122d09c18bef1c9b96e773cf0b784198b70e4c3becbe4951d642ee4484c => parameters depend by each command
+```
 
 
 <a id="orgff8074f"></a>
