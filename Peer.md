@@ -39,7 +39,7 @@ Flow starts at `bitmarkd/main.go#278: peer.Initialise`.
 peer package contains `peerData` with read/write lock (`sync.RWMutex`),
 rpc listeners (`lstn`), rpc clients (`conn`), etc.
 
-    ```go
+```go
     type peerData struct {
         sync.RWMutex // to allow locking
 
@@ -74,7 +74,7 @@ rpc listeners (`lstn`), rpc clients (`conn`), etc.
         monitor6    *zmq.Socket // IPv6 socket monitor
         connections uint64      // total incoming connections
     }
-    ```
+```
 
 In `peer/setup.go: Initialise`, it reads private/public key file,
 registers to `announce` which will broadcast events (`setAnnounce`), initialize
