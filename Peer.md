@@ -89,7 +89,7 @@ objects to process request/response.
 receiver/sender, ipv4/ipv6 monitors. Detail data can be found as
 below:
 
-    ```go
+```go
     type listener struct {
         log         *logger.L
         chain       string
@@ -102,7 +102,7 @@ below:
         monitor6    *zmq.Socket // IPv6 socket monitor
         connections uint64      // total incoming connections
     }
-    ```
+```
 
 `listener` is initialized at `peer/setup.go#109: globalData.lstn.initialise`.
 
@@ -138,7 +138,7 @@ state, other node's largest block height, etc.
 connector state is an integer value to represents finite state
 machine state.
 
-    ```go
+```go
     type connector struct {
         log *logger.L
 
@@ -164,7 +164,7 @@ machine state.
         blockHeight uint64
         shutdown    chan<- struct{}
     }
-    ```
+```
 
 It is initialized at `peer/connector.go#65: initialise`.
 
@@ -194,21 +194,21 @@ It is started by go routine at `peer/setup.go#128:
     background.Start`. With in this function, it invokes each object's
 method of `Run`.
 
-    ```go
+```go
     go func(p Process, shutdown <-chan struct{}, finished chan<- struct{}) {
                 // pass the shutdown to the Run loop for shutdown signalling
                 p.Run(args, shutdown)
                 // flag for the stop routine to wait for shutdown
                 close(finished)
             }(p, shutdown, finished)
-    ```
+```
 
 1.  Listener
 
     `listener` `Run` method is defined at `peer/listner.go#101: Run`, for different
     incoming message/event invokes different function:
 
-    ```go
+```go
         for {
             sockets, _ := poller.Poll(-1)
             for _, socket := range sockets {
@@ -227,7 +227,7 @@ method of `Run`.
                 }
             }
         }
-    ```
+```
 
     The format of ipv4/ipv6 incoming message as follows:
 
@@ -240,7 +240,7 @@ method of `Run`.
     `connector` `Run` method is defined at `peer/connector.go#182: Run`, for
     different outgoing message invokes different function:
 
-    ```go
+```go
         for {
             // wait for shutdown
             log.Debug("waiting…")
@@ -258,7 +258,7 @@ method of `Run`.
                 conn.process()
             }
         }
-    ```
+```
 
 
 <a id="orgb494e51"></a>
@@ -314,17 +314,17 @@ zeroMQ, an array of strings will be returned.
 
 First string in array will be chain type.
 
-    ```go
+```go
     theChain := string(data[0])
-    ```
+```
 
 Second string in array will be operation action, third string in arary
 will be parameters (if exists).
 
-    ```go
+```go
     fn := string(data[1])
     parameters := data[2:]
-    ```
+```
 
 <a id="orgb223f5c"></a>
 
@@ -332,7 +332,7 @@ will be parameters (if exists).
 
 Returns server information with following format.
 
-    ```go
+```go
     serverInfo{
         Version: lstn.version,
         Chain:   mode.ChainName(),
@@ -340,7 +340,7 @@ Returns server information with following format.
         Height:  block.GetHeight(),
     }
     result, err = json.Marshal(info)
-    ```
+```
 
 `result` is converted into json format.
 
@@ -351,11 +351,11 @@ Returns server information with following format.
 
 Returns block height.
 
-    ```go
+```go
     blockNumber := block.GetHeight()
     result = make([]byte, 8)
     binary.BigEndian.PutUint64(result, blockNumber)
-    ```
+```
 
 `result` is format into big-endian 64 bits.
 
@@ -367,7 +367,7 @@ Returns block height.
 Returns block number specified by parameter. Return error if first parameter
 length is not 8 bytes (64 bits).
 
-    ```go
+```go
     if 1 != len(parameters) {
         err = fault.ErrMissingParameters
     } else if 8 == len(parameters[0]) {
@@ -378,7 +378,7 @@ length is not 8 bytes (64 bits).
     } else {
         err = fault.ErrBlockNotFound
     }
-    ```
+```
 
 <a id="org0cbef05"></a>
 
@@ -387,7 +387,7 @@ length is not 8 bytes (64 bits).
 Return block hash specified by parameters. Return error if first
 parameter length is not 8 bytes (64 bits).
 
-    ```go
+```go
     if 1 != len(parameters) {
         err = fault.ErrMissingParameters
     } else if 8 == len(parameters[0]) {
@@ -401,7 +401,7 @@ parameter length is not 8 bytes (64 bits).
     } else {
         err = fault.ErrBlockNotFound
     }
-    ```
+```
 
 <a id="org6ac295e"></a>
 
@@ -412,7 +412,7 @@ to provide including chain type, public key, listener ip/port,
 timestamp. Before continuing the flow , all data will be checked
 if it's valid or not.
 
-    ```go
+```go
     var binTs [8]byte
     binary.BigEndian.PutUint64(binTs[:], uint64(ts.Unix()))
 
@@ -426,7 +426,7 @@ if it's valid or not.
     logger.PanicIfError("Listener", err)
     _, err = socket.SendBytes(binTs[:], 0)
     logger.PanicIfError("Listener", err)
-    ```
+```
 
 <a id="orgc200c7d"></a>
 
@@ -438,14 +438,14 @@ defined at `peer/process.go#23: processSubscription`.
 Different data type will be passed, zero or more parameters may be
 transfered.
 
-    ```go
+```go
     func processSubscription(log *logger.L, command string, arguments [][]byte) {
 
         dataLength := len(arguments)
         switch string(command) { ... }
         ...
     }
-    ```
+```
 
 Exact `command` listed as follows:
 
@@ -453,7 +453,7 @@ Exact `command` listed as follows:
 
     Send block information in parameter.
 
-        ```go
+```go
         if dataLength < 1 {
             log.Warnf("block with too few data: %d items", dataLength)
             return
@@ -465,7 +465,7 @@ Exact `command` listed as follows:
         } else {
             messagebus.Bus.Blockstore.Send("remote", arguments[0])
         }
-        ```
+```
 
 2.  Asset ("assets")
 
@@ -473,7 +473,7 @@ Exact `command` listed as follows:
     asset information is unpacked by `peer/process.go#129:
          processAssets`.
 
-        ```go
+```go
         transaction, n, err := transactionrecord.Packed(packed).Unpack(mode.IsTesting())
         ...
         switch tx := transaction.(type) {
@@ -485,7 +485,7 @@ Exact `command` listed as follows:
             if nil != packedAsset {
                 ok = true
             }
-        ```
+```
 
     Incoming asset record is cached at `asset/asset.go#81: Cache`. The reason asset is
     cached because asset record should always comes with an issue, so asset
@@ -493,7 +493,7 @@ Exact `command` listed as follows:
 
     Asset record will be checked if already existed in cache pool.
 
-        ```go
+```go
         switch tx := transaction.(type) {
         case *transactionrecord.AssetData:
             if tx.Name == asset.Name &&
@@ -507,20 +507,20 @@ Exact `command` listed as follows:
                 dataWouldChange = true
             }
         }
-        ```
+```
 
     After that, asset record will be put into a queue.
 
-        ```go
+```go
         globalData.expiry.queue <- assetId
-        ```
+```
 
     `asset` object is initialized at `asset/asset.go#53: Initialise`,
     which will invoke a background job to process the queue just put:
 
-        ```go
+```go
         globalData.background = background.Start(processes, globalData.log)
-        ```
+```
 
     The background job will call `Run` located at `asset/expiry.go#22:
          Run`. It setup default timeout to 72 hours at
@@ -533,7 +533,7 @@ Exact `command` listed as follows:
          processIssues`. After some data checkings, extract all issues
     inside parameter.
 
-        ```go
+```go
         issues := make([]*transactionrecord.BitmarkIssue, 0, 100)
         for 0 != len(packedIssues) {
             transaction, n, err := packedIssues.Unpack(mode.IsTesting())
@@ -550,7 +550,7 @@ Exact `command` listed as follows:
             }
             packedIssues = packedIssues[n:]
         }
-        ```
+```
 
     Actual issue processing logic is at `reservoir/issues.go#48: StoreIssues`.
 
@@ -562,7 +562,7 @@ Exact `command` listed as follows:
         For all issues, check if asset record already exist because issue
         must go with asset record.
 
-            ```go
+```go
             packedIssue, err := issue.Pack(issue.Owner)
             if nil != err {
                 return nil, false, err
@@ -571,15 +571,15 @@ Exact `command` listed as follows:
             if !asset.Exists(issue.AssetId) {
                 return nil, false, fault.ErrAssetNotFound
             }
-            ```
+```
 
         `asset.Exists` check asset info from both confirmed/cached list.
 
         After checking, create `txId`.
 
-            ```go
+```go
             txId := packedIssue.MakeLink()
-            ```
+```
 
         From database table, issue record is placed inside `transaction`
         table, that's why naming of cache pool is `UnverifiedTxIndex`.
@@ -587,29 +587,29 @@ Exact `command` listed as follows:
         If an issue is alread existed in the `UnverfiedTxIndex` pool, mark
         it as duplicate and do other checking.
 
-            ```go
+```go
             if _, ok := cache.Pool.UnverifiedTxIndex.Get(txId.String()); ok {
                 // if duplicate, activate pay id check
                 duplicate = true
             }
-            ```
+```
 
         If an issue is already verifed, return error because it shouldn't happen.
 
-            ```go
+```go
             if _, ok := cache.Pool.VerifiedTx.Get(txId.String()); ok {
                 return nil, false, fault.ErrTransactionAlreadyExists
             }
-            ```
+```
 
         If an issue is already confirmed, return error because it
         shouldn't happen.
 
-            ```go
+```go
             if storage.Pool.Transactions.Has(txId[:]) {
                 return nil, false, fault.ErrTransactionAlreadyExists
             }
-            ```
+```
 
     2.  Compute payment info
 
@@ -618,7 +618,7 @@ Exact `command` listed as follows:
         `reservoir/paynonce.go#23: NewPayNonce`. Difficulty is generated
         at `reservoir/difficulty.go#35: ScaledDifficulty`.
 
-            ```go
+```go
             payId := pay.NewPayId(separated)
             nonce := NewPayNonce()
             difficulty := ScaledDifficulty(count)
@@ -631,28 +631,28 @@ Exact `command` listed as follows:
                 Packed:     bytes.Join(separated, []byte{}),
                 Payments:   nil,
             }
-            ```
+```
 
         If payment id is already generated, do nothing.
 
-            ```go
+```go
             if _, ok := cache.Pool.UnverifiedTxEntries.Get(payId.String()); ok {
                 globalData.log.Debugf("duplicate pay id: %s", payId)
                 return result, true, nil
             }
-            ```
+```
 
     3.  Check for duplicated issue
 
         If a duplicate issue is detected but cannot found any duplicated
         payment info, return error.
 
-            ```go
+```go
             if duplicate {
                 globalData.log.Debugf("overlapping pay id: %s", payId)
                 return nil, false, fault.ErrTransactionAlreadyExists
             }
-            ```
+```
 
     4.  Determine payment & block number for the issue
 
@@ -660,7 +660,7 @@ Exact `command` listed as follows:
         to find the block where asset record being placed. `GetNB` stands for
         get block number (NB).
 
-            ```go
+```go
             assetBlockNumber := uint64(0)
             scan_for_one_asset:
             for _, issue := range issues {
@@ -675,11 +675,11 @@ Exact `command` listed as follows:
                     break scan_for_one_asset // because of multiple assets
                 }
             }
-            ```
+```
 
             Get payment record from block.
 
-            ```go
+```go
             if assetBlockNumber > genesis.BlockNumber { // avoid genesis block
 
                 blockNumberKey := make([]byte, 8)
@@ -705,13 +705,13 @@ Exact `command` listed as follows:
                     result.Payments = append(result.Payments, pa)
                 }
             }
-            ```
+```
 
     5.  Store issue into pool
 
         Generate issue data.
 
-            ```go
+```go
             entry := &unverifiedItem{
                 itemData: &itemData{
                     txIds:        txIds,
@@ -724,12 +724,12 @@ Exact `command` listed as follows:
                 difficulty: difficulty,
                 payments:   result.Payments,
             }
-            ```
+```
 
             If payment for an issue is already recieved, store payment and
         remove data from `OrphanPayment`.
 
-            ```go
+```go
             if val, ok := cache.Pool.OrphanPayment.Get(payId.String()); ok {
                 detail := val.(*PaymentDetail)
 
@@ -749,16 +749,16 @@ Exact `command` listed as follows:
                     return result, false, nil
                 }
             }
-            ```
+```
 
         If no payment found, put issues into cache pool.
 
-            ```go
+```go
             for _, txId := range txIds {
                 cache.Pool.UnverifiedTxIndex.Put(txId.String(), payId)
             }
             cache.Pool.UnverifiedTxEntries.Put(payId.String(), entry)
-            ```
+```
 
 4.  Transfer ("transfer")
 
@@ -772,7 +772,7 @@ Exact `command` listed as follows:
 
         Check if any previous transaction exists.
 
-            ```go
+```go
             __, previousPacked := storage.Pool.Transactions.GetNB(newTransfer.GetLink().Bytes())
             if nil == previousPacked {
                 return nil, false, fault.ErrLinkToInvalidOrUnconfirmedTransaction
@@ -782,7 +782,7 @@ Exact `command` listed as follows:
             if nil != err {
                 return nil, false, err
             }
-            ```
+```
 
         A new transfer record can happen on if previous transfer is in
         following types: issue, transfer, counter-signed transfer, old
@@ -793,7 +793,7 @@ Exact `command` listed as follows:
         A transfer info includes payment info, which is generated by
         previous transfer record.
 
-            ```go
+```go
             packedTransfer := verifyResult.packedTransfer
             payId := pay.NewPayId([][]byte{packedTransfer})
 
@@ -816,14 +816,14 @@ Exact `command` listed as follows:
                 Packed:   packedTransfer,
                 Payments: payments,
             }
-            ```
+```
 
     3.  Already existed payment
 
         If a payment id is already existed in the cache pool, just
         return that payment info.
 
-            ```go
+```go
             if val, ok := cache.Pool.UnverifiedTxEntries.Get(payId.String()); ok {
                 entry := val.(*unverifiedItem)
                 if nil != entry.payments {
@@ -834,7 +834,7 @@ Exact `command` listed as follows:
                 }
                 return result, true, nil
             }
-            ```
+```
 
             If duplicated transfer already exist but not found unverified
         record, return error.
@@ -845,7 +845,7 @@ Exact `command` listed as follows:
 
         For a payment that has not verifyed, put record into cache pool.
 
-            ```go
+```go
             cache.Pool.PendingTransfer.Put(link.String(), txId)
             cache.Pool.UnverifiedTxIndex.Put(txId.String(), payId)
             cache.Pool.UnverifiedTxEntries.Put(
@@ -855,7 +855,7 @@ Exact `command` listed as follows:
                     payments: payments,
                 },
             )
-            ```
+```
 
 5.  Proof ("proof")
 
@@ -863,7 +863,7 @@ Exact `command` listed as follows:
          processProof`. After some data checkings, if the record is a velid
     proof block, return nil, otherwise return error.
 
-        ```go
+```go
         var payId pay.PayId
         nonceLength := len(packed) - len(payId) // could be negative
         if nonceLength < payment.MinimumNonceLength || nonceLength > payment.MaximumNonceLength {
@@ -877,27 +877,27 @@ Exact `command` listed as follows:
             return fault.ErrPayIdAlreadyUsed
         }
         return nil
-        ```
+```
 
 6.  RPC ("rpc")
 
     Incoming rpc command adds server to rpc list.
 
-        ```go
+```go
         if announce.AddRPC(arguments[0], arguments[1], timestamp) {
             messagebus.Bus.Broadcast.Send("rpc", arguments[0:3]...)
         }
-        ```
+```
 
 7.  Peer ("peer")
 
     Incoming peer command adds server to peer list.
 
-        ```go
+```go
         if announce.AddPeer(arguments[0], arguments[1], timestamp) {
             messagebus.Bus.Broadcast.Send("peer", arguments[0:3]...)
         }
-        ```
+```
 
 8.  Heart beat ("heart")
 
@@ -911,14 +911,14 @@ Exact `command` listed as follows:
 Connector behavior can be viewed as a finite state machine, the
 implementation is using for loop to execute.
 
-    ```go
+```go
     for conn.runStateMachine() {
     }
-    ```
+```
 
 Each state is integer value defined at `peer/connector.go#38`.
 
-    ```go
+```go
     const (
         cStateConnecting   connectorState = iota // register to nodes and make outgoing connections
         cStateHighestBlock connectorState = iota // locate node(s) with highest block number
@@ -927,7 +927,7 @@ Each state is integer value defined at `peer/connector.go#38`.
         cStateRebuild      connectorState = iota // rebuild database from fork point (config setting to force total rebuild)
         cStateSampling     connectorState = iota // signal resync complete and sample nodes to see if out of sync occurs
     )
-    ```
+```
 
 `peer/connector.go#224: runStateMachine`. returns `true` or `false` used to
 decide if state machine should stop or not.
