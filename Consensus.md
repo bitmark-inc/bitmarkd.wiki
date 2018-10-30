@@ -1,5 +1,3 @@
-# bitmarkd consensus protocol
-
 ## Four Modules of Consensus
 Consensus is composed of four modules, they are,
 
