@@ -60,6 +60,19 @@ none
 
 `Object` - The runtime details
 
+- `chain`: possible values are `bitmark`, `testing` and `local`, [see the corresponding definition](https://github.com/bitmark-inc/bitmarkd/wiki/Module-overview#chain)
+- `mode`: possible values are `Normal`, `Resynchronise` and `Stopped`, [see the corresponding definition](https://github.com/bitmark-inc/bitmarkd/wiki/Module-overview#mode) 
+- `blocks`: the local and peer block height (the max block height among the peers)
+- `rpcs`: number of rpc connections
+- `peers`: number of incoming and outgoing connections
+- `transactionCounters`:
+    - pending: number of txs which are not paid yet
+    - verified: number of txs which are already paid and ready to be added to the blockchain
+- `difficulty`: [see the definition](https://github.com/bitmark-inc/bitmarkd/wiki/Module-overview#difficulty)
+- `version`: the bitmarkd version
+- `uptime`: the uptime of the node
+- `publicKey`: the peer public key of the node
+
 ### Example
 
 ```shell
