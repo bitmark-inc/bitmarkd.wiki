@@ -118,9 +118,9 @@ chain named possible network and validation function
  ```
     // names of all chains
     const (
-	    Bitmark = "bitmark"
-	    Testing = "testing"
-	    Local   = "local"
+	    Bitmark = "bitmark" // the main network
+	    Testing = "testing" // the global testing network which mostly mimics the main network
+	    Local   = "local"   // a local testing network
     )
  ```
 
@@ -213,9 +213,9 @@ type busses struct {
 + Constants of mode setting
 ```
 const (
-	Stopped Mode = iota
-	Resynchronise
-	Normal
+	Stopped Mode = iota // the node is stopped
+	Resynchronise // (remote_block_height - local_block_height) >= 2
+	Normal        // (remote_block_height - local_block_height) < 2
 	maximum
 )
 ```
