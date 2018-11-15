@@ -2,7 +2,7 @@ If user wants to have pre-built `bitmarkd` binary, there are 2 ways to use, one 
 
 Flatpak is a framework for distributing desktop applications on Linux. It has been created by developers who have a long history of working on the Linux desktop, and is run as an independent open source project. The official website at [here](https://flatpak.org).
 
-In order to use `flatpak` on Linux distribution, `flatpak` needs to installed. Following commands are tested on Ubuntu 18.04, other distribution should have similar commands.
+In order to use `flatpak` on Linux distribution, please install it first. Following commands are tested on Ubuntu 18.04, other Linux distribution should have similar flow.
 
 # System requirement
 
