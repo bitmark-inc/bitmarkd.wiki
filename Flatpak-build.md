@@ -10,6 +10,7 @@ In order to use `flatpak` on Linux distribution, please install it first. Follow
 
   ```
   apt install flatpak
+  flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo --user
   ```
 
 # Install `bitmarkd`
