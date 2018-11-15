@@ -12,7 +12,8 @@ Table of Contents
         5.  [Bitmarks.Proof](#org7db3cd5)
         6.  [BlockOwner.Transfer](#org7b76ce0)
         7.  [Node.Info](#org54faab5)
-        8.  [Transaction.Status](#orgefb9638)
+        8.  [Node.List](#org54faab6)
+        9.  [Transaction.Status](#orgefb9638)
 
 
 <a id="orgcc3b947"></a>
@@ -330,6 +331,18 @@ Example rpc shell command as follows:
 
 ```shell
     (echo '{"id":"1","method":"Node.Info","params":[{}]}'; sleep 1; echo Q) | openssl s_client -connect 127.0.0.1:2130 -quiet
+```
+
+<a id="org54faab6"></a>
+
+### Node.List
+
+Lists the RPC services available in the network.
+
+Example rpc shell command as follows:
+
+```shell
+    (echo '{"id":"1","method":"Node.List","params":[{}]}'; sleep 1; echo Q) | openssl s_client -connect 127.0.0.1:2130 -quiet
 ```
 
 <a id="orgefb9638"></a>
