@@ -26,7 +26,7 @@ In order to use `flatpak` on Linux distribution, please install it first. Follow
 
   Please create directory `bitmarkd-data` and `recorderd-data` at the place to run program. Usually it's at home directory, but it doesn't matter as long as program is executed at that location.
 
-  `bitmard.conf` should be places at `bitmarkd-data`, and `recorderd.conf` should be placed at `recorderd-data`.
+  `bitmard.conf` should be placed at `bitmarkd-data`, and `recorderd.conf` should be placed at `recorderd-data`.
 
   For first time start program (or any certificate has not been generated), execute program by:
 
