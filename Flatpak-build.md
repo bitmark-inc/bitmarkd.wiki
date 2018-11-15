@@ -1,4 +1,4 @@
-If user wants to have pre-built `bitmarkd` binary, there are 2 ways to use, one is from [bitmark-node](https://github.com/bitmark-inc/bitmark-node), and the other one if `flatpak`.
+If user wants to have pre-built `bitmarkd` binary, there are 2 ways to use, one is from [bitmark-node](https://github.com/bitmark-inc/bitmark-node), and the other one is `flatpak`.
 
 Flatpak is a framework for distributing desktop applications on Linux. It has been created by developers who have a long history of working on the Linux desktop, and is run as an independent open source project. The official website at [here](https://flatpak.org).
 
