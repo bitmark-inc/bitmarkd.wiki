@@ -13,7 +13,7 @@ In order to use `flatpak` on Linux distribution, please install it first. Follow
   flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo --user
   ```
 
-# Install `bitmarkd`
+# Installation
 
   Download flatpak files from s3: [bitmarkd](https://s3-ap-northeast-1.amazonaws.com/bitmarkd-flatpak/bitmarkd.flatpak) and [recorderd](https://s3-ap-northeast-1.amazonaws.com/bitmarkd-flatpak/recorderd.flatpak)
 
