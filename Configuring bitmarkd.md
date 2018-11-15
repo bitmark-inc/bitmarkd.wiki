@@ -1,5 +1,3 @@
-# Configuring bitmarkd
-
 ## Config file format
 
 The configuration language is Lua. The basic data structure in Lua is [table](https://www.lua.org/pil/2.5.html).
@@ -34,22 +32,26 @@ See the [config example](https://github.com/bitmark-inc/bitmarkd/blob/master/com
 
 In the sample, two extra functions are provided:
 
-- `read_file(name)`: Read the file named by `name` under the specified data directory `M.data_directory` and return the contents. This is usally used for reading key files.
+- `read_file(name)`: Read the file named by `name` under the specified data directory `M.data_directory` and return the content. This is usally used for reading key files.
 
-- `announce_self(port)`: Let the node announce itself (ip:port) to the network. The ip should be provided using environment variables either PUBLIC_IPV4 or PUBLIC_IPV6, or both depends on the available public IP addresses of the node.
+- `announce_self(port)`: Let the node announce itself `ip:port` to the network. The ip should be provided using environment variables either PUBLIC_IPV4 or PUBLIC_IPV6, or both depends on the available public IP addresses of the node.
 
 ## Base Section
 
-`M.data_directory`: All certificates, logs and LevelDB files are relative to this directory.
+`M.data_directory`: All certificates, logs and LevelDB files should be relative to this directory.
 
-`M.pidfile`: The location in which bitmarkd keeps its pid file.
+`M.pidfile`: The location in which *bitmarkd* keeps its pid file.
 
-`M.chain`: Select the chain of the network for peer connections.
+`M.chain`: Select the chain of the network for peer connections. Possible values are:
 
-`M.nodes` (default = "chain"): Specify the booting nodes. **bitmarkd** will lookup the DNS TXT records for available peers. 
+- "bitmark": the main network
+- "testing": the global testing network which mostly mimics the main network
+- "local": a local testing network
 
-- `none`: no booting nodes
-- `chain`: Connect to a predefined set of nodes. 
+`M.nodes` (default = "chain"): Specify the booting nodes. *bitmarkd* will lookup the DNS TXT records for available peers. Possible values are:
+
+- "none": No booting nodes.
+- "chain": Connect to a predefined set of nodes, which depends on `M.chain`
 
 | `M.chain` | See available peer nodes for initializetion |
 | - | - |
@@ -60,7 +62,7 @@ In the sample, two extra functions are provided:
 
 `M.reservoir_file` (optional): The backup file for transactions in mempool.
 
-`M.peer_file` (optional): To backup all peers into a file, which can be used for restore peer connections quicky if the bitmarkd if restarted.
+`M.peer_file` (optional): To backup all peers into a file, which can be used for restore peer connections quicky if the *bitmarkd* if restarted.
 
 ## `M.client_rpc` Section
 
@@ -93,9 +95,9 @@ See [the current available API](https://github.com/bitmark-inc/bitmarkd/wiki/HTT
 
 ## `M.peering` Section
 
-This section defines the P2P behavior of **bitmarkd**.
+This section defines the P2P behavior of *bitmarkd*.
 
-`dynamic_connections` (default = true): Set to false to prevent additional connections. If dynamic connections are disabled, static connections should be specified in `connect`, otherwise **bitmarkd** won't have enough peer nodes for synchronization.
+`dynamic_connections` (default = true): Set to false to prevent additional connections. If dynamic connections are disabled, static connections should be specified in `connect`, otherwise *bitmarkd* won't have enough peer nodes for synchronization.
 
 `prefer_ipv6` (default = true): Set to false to only use IPv4 for outgoing connections.
 
@@ -109,7 +111,7 @@ This section defines the P2P behavior of **bitmarkd**.
 
 ## `M.publishing` Section (optional)
 
-This section defines how **bitmarkd** publishes blocks and transactions.
+This section defines how *bitmarkd* publishes blocks and transactions.
 
 `broadcast`: Accepted incoming connections to subscribe blocks and transactions.
 
@@ -117,11 +119,11 @@ This section defines how **bitmarkd** publishes blocks and transactions.
     
 ## `M.proofing` Section (optional)
 
-This section defines how **bitmarkd** works with **recorderd** and receive monetary compensation. If you don't plan to participate in mining blocks, this section can be ignored.
+This section defines how *bitmarkd* works with *recorderd* and receive monetary compensation. If you don't plan to participate in mining blocks, this section can be ignored.
 
 ![connections between bitmarkd and recorderd](proof.png)
 
-`public_key` and `private_key`: Required keys to construct secure connections with recorderd.
+`public_key` and `private_key`: Required keys to construct secure connections with *recorderd*.
 
 `signing_key`: Used to sign the published potential block.
 
@@ -133,7 +135,7 @@ This section defines how **bitmarkd** works with **recorderd** and receive monet
 
 ## `M.payment` Section
 
-This section defines how **bitmarkd** receives the payment transactions for Bitmark issues and transfers.
+This section defines how *bitmarkd* receives the payment transactions for Bitmark issues and transfers.
 
 There are two ways to configure the payment section.
 
@@ -158,7 +160,7 @@ M.payment = {
 
 `use_discovery`: Set to true to get payment transactions directly from **discovery**.
 
-`discovery`: Connect **bitmarkd** to **discovery**. Make sure the endpoints are aligned with [the discovery configuration](https://github.com/bitmark-inc/discovery/blob/master/discovery.conf.sample).
+`discovery`: Connect *bitmarkd* to *discovery*. Make sure the endpoints are aligned with [the discovery configuration](https://github.com/bitmark-inc/discovery/blob/master/discovery.conf.sample).
 
 - `sub_endpoint`: Set to the [pub_endpoint](https://github.com/bitmark-inc/discovery/blob/master/discovery.conf.sample#L1) of **discovery**.
 
@@ -188,10 +190,6 @@ M.payment = {
 }
 ```
 
-`bitcoin`: the bitcoin REST API URL
-
-`litecoin`: the litecoin REST API URL
-
 ## `M.logging` Section
 
 The default configuration is as follows.
@@ -217,7 +215,7 @@ M.logging = {
 
 `levels`: Define the log level of each module. If the module is not set, the DEFAULT level will be adopted.
 
-The format of bitmarkd logs is `DATE TIME [LOG_LEVEL] MODULE: MESSAGE`. 
+The format of *bitmarkd* logs is `DATE TIME [LOG_LEVEL] MODULE: MESSAGE`. 
 
 For example,
 
