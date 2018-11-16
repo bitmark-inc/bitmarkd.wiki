@@ -58,7 +58,7 @@ In the sample, two extra functions are provided:
 | bitmark | `host -t txt nodes.bitmark.com` |
 | testing | `host -t txt nodes.test.bitmark.com` |
 
-- others: You can write the DNS TXT records into your DNS server. Use `bitmarkd dns-txt` to get the representation of the node.
+- other: The DNS server that provides the DNS TXT records of available booting nodes. Use `bitmarkd dns-txt` to get the record of the node.
 
 `M.reservoir_file` (optional): The backup file for transactions in mempool.
 
@@ -74,7 +74,7 @@ This section defines the functionality of [JSON RPC](https://github.com/bitmark-
 
 `listen`: Accepted incoming connections from RPC clients.
 
-`announce`: Announce the node to the network. If not set, the node is not discoverable in the network for its RPC service (invisible in the reponse for RPC [Node.Info](https://github.com/bitmark-inc/bitmarkd/wiki/RPC#nodelist)).
+`announce`: Announce the RPC service of the node to the network. If not set, the service is not accessible to other peers (won't be shown in the response for RPC [Node.Info](https://github.com/bitmark-inc/bitmarkd/wiki/RPC#nodelist)).
 
 `certificate` and `private_key`: Required certificate and key for setting up secure TCP connections.
 
@@ -97,17 +97,17 @@ See [the current available API](https://github.com/bitmark-inc/bitmarkd/wiki/HTT
 
 This section defines the P2P behavior of *bitmarkd*.
 
-`dynamic_connections` (default = true): Set to false to prevent additional connections. If dynamic connections are disabled, static connections should be specified in `connect`, otherwise *bitmarkd* won't have enough peer nodes for synchronization.
+`dynamic_connections` (default = true): Set to false to prevent additional connections. If dynamic connections are disabled, static connections should be specified in `connect`, otherwise *bitmarkd* won't have enough peers for synchronization.
 
 `prefer_ipv6` (default = true): Set to false to only use IPv4 for outgoing connections.
 
 `listen`: Accepted incoming connections for P2P communication.
 
-`announce`: Announce the node to the network. If not set, the node will can still synchronizes with the blockchain, but not accessible to other nodes.
+`announce`: Announce the node to the network. If not set, the node will can still get access to the network, but not accessible to other nodes.
 
 `public_key` and `private_key`: Required keys to construct secure connections with peers.
 
-`connect` (optional): Dedicated permanent connections to a set of nodes.
+`connect` (optional): Dedicated static connections to a set of nodes.
 
 ## `M.publishing` Section (optional)
 
@@ -158,13 +158,13 @@ M.payment = {
 }
 ```
 
-`use_discovery`: Set to true to get payment transactions directly from **discovery**.
+`use_discovery`: Set to true to get payment transactions directly from *discovery*.
 
-`discovery`: Connect *bitmarkd* to *discovery*. Make sure the endpoints are aligned with [the discovery configuration](https://github.com/bitmark-inc/discovery/blob/master/discovery.conf.sample).
+`discovery`: Connect *bitmarkd* to *discovery*.
 
-- `sub_endpoint`: Set to the [pub_endpoint](https://github.com/bitmark-inc/discovery/blob/master/discovery.conf.sample#L1) of **discovery**.
+- `sub_endpoint`: Set to the [pub_endpoint](https://github.com/bitmark-inc/discovery/blob/master/discovery.conf.sample#L1) of *discovery*.
 
-- `req_endpoint`: Set to the [rep_endpoint](https://github.com/bitmark-inc/discovery/blob/master/discovery.conf.sample#L3) of **discovery**.
+- `req_endpoint`: Set to the [rep_endpoint](https://github.com/bitmark-inc/discovery/blob/master/discovery.conf.sample#L3) of *discovery*.
 
 ### Connect to bitcoind and litecoind (2)
 
@@ -194,7 +194,7 @@ M.payment = {
 
 The default configuration is as follows.
 
-```
+```lua
 M.logging = {
     size = 1048576,
     count = 10,
@@ -213,7 +213,7 @@ M.logging = {
 
 `console`: Set to true for writing logs to the console.
 
-`levels`: Define the log level of each module. If the module is not set, the DEFAULT level will be adopted.
+`levels`: Define the log level of each module. If a module is not configured, the DEFAULT level will be used for logging.
 
 The format of *bitmarkd* logs is `DATE TIME [LOG_LEVEL] MODULE: MESSAGE`. 
 
