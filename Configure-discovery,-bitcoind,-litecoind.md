@@ -1,5 +1,3 @@
-author: Aaron
-
 Configuration
 =============
 
