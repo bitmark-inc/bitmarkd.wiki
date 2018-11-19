@@ -15,7 +15,13 @@ crypto currenty of Bitcoin and Litecoin.
 
 Overall flow as follows:
 
-pub \<———- bitmarkd discovery \<———– btc/ltc ———-\> sub rep
+```
+                    pub
+            <----------
+   bitmarkd             discovery <----------- btc/ltc
+            ---------->               sub
+                rep
+```
 
 discovery receives crypto currency by channel `sub`, notify `bitmarkd`
 by `pub`, reply bitmarkd command by `rep`.
