@@ -11,7 +11,7 @@ can be reference from
 Discovery is used to find payment info, currently bitmarkd only support
 crypto currenty of Bitcoin and Litecoin.
 
-Overall flow as follows:
+Overall flow as follows (arrow means service regristration direction):
 
 ```
                 pub
