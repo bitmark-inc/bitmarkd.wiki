@@ -16,7 +16,7 @@ crypto currenty of Bitcoin and Litecoin.
 Overall flow as follows:
 
 ```
-                    pub
+                pub
             <----------
    bitmarkd             discovery <----------- btc/ltc
             ---------->               sub
