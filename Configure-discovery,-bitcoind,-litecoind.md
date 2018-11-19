@@ -15,9 +15,9 @@ Overall flow as follows:
 
 ```
                 pub
-            <----------
-   bitmarkd             discovery <----------- btc/ltc
-            ---------->               sub
+            ---------->
+   bitmarkd             discovery -----------> btc/ltc
+            <----------               sub
                 rep
 ```
 
@@ -54,8 +54,8 @@ litecoin) settings.
 
     ``` shell
     bitcoin {
-        url = "http://127.0.0.1:18002"
-        sub_endpoint = "tcp://127.0.0.1:18009"
+        url = "http://127.0.0.1:183333"
+        sub_endpoint = "tcp://127.0.0.1:18332"
         cached_block_count = 500
     }
     ```
@@ -66,8 +66,8 @@ litecoin) settings.
 
     ``` shell
     litecoin {
-        url = "http://127.0.0.1:19002"
-        sub_endpoint = "tcp://127.0.0.1:19009"
+        url = "http://127.0.0.1:19335"
+        sub_endpoint = "tcp://127.0.0.1:19332"
         cached_block_count = 1000
     }
     ```
@@ -191,7 +191,7 @@ port = 18333
 
 # RPC configuration
 rpcthreads = 5
-rpcport = 18002
+rpcport = 18332
 #rpcssl = 1
 rpcallowip = 127.0.0.1/0
 #rpcallowip=10.1.1.34/255.255.255.0
@@ -254,13 +254,13 @@ rest = 1
 
 
 # peer port
-port = 19333
+port = 19335
 
 # peer connections
 
 # RPC configuration
 rpcthreads = 5
-rpcport = 19002
+rpcport = 19332
 #rpcssl = 1
 rpcallowip = 127.0.0.1/0
 rpcallowip = [::1]
