@@ -272,6 +272,6 @@ zmqpubrawblock = tcp://127.0.0.1:19009
 zmqpubrawtx = tcp://127.0.0.1:19009
 
 # authentication
-test.rpcuser = test
-test.rpcpassword = testuser
+rpcuser = test
+rpcpassword = testuser
 ```
