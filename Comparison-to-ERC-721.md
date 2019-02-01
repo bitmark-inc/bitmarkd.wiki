@@ -8,7 +8,7 @@ max issues per hour
 = 100,000
 ```
 
-* Eth Issue
+* Ethereum Issue
 ```
 maximum num of issues per block
 = (gas limit / gas used by transaction) * maximum number of issues in a tx
@@ -33,7 +33,7 @@ max pending transfers per hour
 = 121,200
 ```
 
-* Eth Transfer
+* Ethereum Transfer
 ```
 maximum num of tranfers per block
 = gas limit / gas used by transaction
@@ -51,7 +51,7 @@ num of transfers per hour
 
 ![bitmarkd storage](Storage.png)
 
-* Eth Storage (bytes)
+* Ethereum Storage (bytes)
 
 47,195
 
@@ -61,7 +61,7 @@ Miner fee for 1 issue: 0.002 LTC (0.001 + 0.001)
 Miner fee for 100 issue: 0.101 LTC (0.001 * 100 + 0.001)
 ```
 
-* Eth Issue Cost
+* Ethereum Issue Cost
 ```
 the issue tx costs is 32 issues: 0.16954365 ETH
 the issue tx costs of 100 issues: 0.50863 ETH (0.16954365 * 3)
@@ -72,7 +72,7 @@ the issue tx costs of 100 issues: 0.50863 ETH (0.16954365 * 3)
 the cost of a transfer = 0.003 LTC
 ```
 
-* Eth Transfer
+* Ethereum Transfer
 ```
 the transfer tx costs 0.003798875 ETH  
 ```
