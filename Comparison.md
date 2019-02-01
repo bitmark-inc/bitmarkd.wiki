@@ -48,7 +48,7 @@ num of transfers per hour
 * Bitmark Storage (bytes)
 8,602
 
-![Bitmark Storage](https://www.dropbox.com/s/p0nfjxme5kdfubg/Storage.png?dl=0)
+/Users/Aaron/Downloads/Storage.png
 
 * Eth Storage (bytes)
 47,195
@@ -60,4 +60,17 @@ Miner fee for 100 issue: 0.101 LTC (0.001 * 100 + 0.001)
 ```
 
 * Eth Issue Cost
+```
+the issue tx costs is 32 issues: 0.16954365 ETH
+the issue tx costs of 100 issues: 0.50863 ETH (0.16954365 * 3)
+```
+
+* Bitmark Transfer
+```
+the cost of a transfer = 0.003 LTC
+```
+
+* Eth Transfer
+```
+the transfer tx costs 0.003798875 ETH  
 ```
