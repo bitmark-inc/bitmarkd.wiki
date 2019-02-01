@@ -48,7 +48,6 @@ num of transfers per hour
 * Bitmark Storage (bytes)
 8,602
 
-/Users/Aaron/Downloads/Storage.png
 
 * Eth Storage (bytes)
 47,195
