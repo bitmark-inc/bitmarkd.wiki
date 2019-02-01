@@ -46,11 +46,13 @@ num of transfers per hour
 ```
 
 * Bitmark Storage (bytes)
+
 8,602
 
 ![bitmarkd storage](Storage.png)
 
 * Eth Storage (bytes)
+
 47,195
 
 * Bitmark Issue Cost
