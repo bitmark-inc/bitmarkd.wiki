@@ -7,7 +7,7 @@
 
   A hash outcome cannot be predicted, it is only known after hash is calculated, `difficulty` is an index to adjust how likely a hash can be accepted, which is the second term in function.
 
-  The first term is about how much money it takes to generate a hash, it's a more complex situation. Once a machine and algorithm is decided, the time to generate a hash is probably within a range, averaging that range might give a number of how much it takes to generate a hash. If the machine is running on AWS or other cloud platform, then cost of generating each hash can be computed.
+  The first term is about how much money it takes to generate a hash, it's a more complex situation. Once a machine and algorithm is decided, the time to generate a hash is probably within a small a range. If the machine is running on AWS or other cloud platform, then cost of generating each hash can be computed.
 
 * Bitmark Hashing
 
