@@ -2,10 +2,10 @@
 
    [reference code for hash generation](https://gist.github.com/jamieabc/e1e973a8b330e4f062e5f3f31939c7b7)
 
-   | Type        | spec                  | cost $/s | 1000 hashes time(s) | cost of execution time |
-   |-------------|-----------------------|----------|---------------------|------------------------|
-   | t2.xlarge   | 8 core 2.3G, 16G mem  |    0.073 |                 170 |                   12.4 |
-   | c5d.4xlarge | 16 core 3.0G, 32G mem |   0.2863 |                  60 |                   17.2 |
+   | Type        | spec                  | cost $/s | 1000 hashes time(s) | cost of execution time (USD) |
+   |-------------|-----------------------|----------|---------------------|------------------------------|
+   | t2.xlarge   | 8 core 2.3G, 16G mem  |    0.073 |                 170 |                         12.4 |
+   | c5d.4xlarge | 16 core 3.0G, 32G mem |   0.2863 |                  60 |                         17.2 |
 
 * Ethereum 
 
