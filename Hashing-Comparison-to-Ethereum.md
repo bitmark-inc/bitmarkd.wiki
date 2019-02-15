@@ -11,7 +11,9 @@
 
 * Comparison
 
-  Use this [website](https://www.nicehash.com) as a benchmark. Since there's no hashing algorithm as argon2, use Monero's memory intensive algorithm as calculation. The website uses BTC as a payment, and price changes everyday, below table is a summarization on 2/15/2019.
+  Use this [website](https://www.nicehash.com) as open market price benchmark.
+
+  Since there's no hashing algorithm as argon2, use Monero's memory intensive algorithm as calculation. The website uses BTC as a payment, and price changes everyday, below table is a summarization on 2/15/2019.
 
 
    |          | Price (BTC) | Hash (per day) | Cost / Hash |
