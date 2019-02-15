@@ -1,6 +1,6 @@
 * Thinking
 
-  For blockchain attacks like traditional 51% attack, it depend on hashing power, more likely to say how many hashes generate in an amount of time. To consider cost of an attack, the factors may look like following:
+  For blockchain attacks like traditional 51% attack, it depend on hashing power, more likely to say hashes generate in an amount of time. To consider cost of an attack, the factors may look like following:
 `f(cost to generate a hash, probability a hash be accepted)`.
 
   The first and second term is somehow independent, cost to generate a hash has no impact an the moment of probability hash accepted, however, if hashes generated too fast or too slow, then next time probability might be decreased or increased. But when seeing the moment of generating a hash, these two terms can be viewed as independent factor.
