@@ -5,7 +5,7 @@
 
   The first and second term is somehow independent, cost to generate a hash has no impact an the moment of probability hash accepted, however, if hashes generated too fast or too slow, then next time probability might be decreased or increased. But when seeing the moment of generating a hash, these two terms can be viewed as independent to each other.
 
-  A hash outcome cannot be predicted, it is only known when finishes hash calculation, `difficulty` is an index to adjust how likely a hash can be accepted, which is the second term in function.
+  A hash outcome cannot be predicted, it is only known after hash is calculated, `difficulty` is an index to adjust how likely a hash can be accepted, which is the second term in function.
 
   The first term is about how much money it takes to generate a hash, it's a more complex situation. Once a machine and algorithm is decided, the time to generate a hash is probably within a range, averaging that range might give a number of how much it takes to generate a hash. If the machine is running on AWS or other cloud platform, then cost of generating each hash can be computed.
 
