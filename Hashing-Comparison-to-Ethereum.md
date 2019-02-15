@@ -9,33 +9,14 @@
 
   The first term is about how much money it takes to generate a hash, it's a more complex situation. Once a machine and algorithm is decided, the time to generate a hash is probably within a small a range. If the machine is running on AWS or other cloud platform, then cost of generating each hash can be computed.
 
-* Bitmark Hashing
-
-   [reference code for hash generation](https://gist.github.com/jamieabc/e1e973a8b330e4f062e5f3f31939c7b7)
-
-   | Type        | spec                  |cost USD/s| 1000 hashes time(s) | cost of execution time (USD) |
-   |-------------|-----------------------|----------|---------------------|------------------------------|
-   | t2.xlarge   | 8 cores 2.3G, 16G mem |    0.073 |                 170 |                         12.4 |
-   | c5d.4xlarge | 16 cores 3.0G, 32G mem|   0.2863 |                  60 |                         17.2 |
-
-* Ethereum 
-
-   Refer from [this page](https://f-a.nz/gist/ethereum-gpu-mining-on-aws-ec2-in-2017/)
-
-     AWS EC2 instance type: `p3.16xlarge`
-
-     Date: 2018/1/31
-
-     GPU: 8x Nvidia Tesla V100 (5,120 CUDA cores)
-
-     Monthly cost: $ 17,625
-
-     Monthly revenue: $ 2,009
-
-     Hash Rate: 724.64 MH / second
-
 * Comparison
 
-    |                           | Bitmark | Ethereum |
-    |---------------------------|---------|----------|
-    | cost of 1000 hashes (USD) | 12 ~ 17 | 9.0E10-9 |
+  Use this [website](https://www.nicehash.com) as a benchmark. Since there's no hashing algorithm as argon2, use Monero's memory intensive algorithm as calculation. The website uses BTC as a payment, and price changes everyday, below table is a summarization on 2/15/2019.
+
+
+   |          | Price (BTC) | Hash (per day) | Cost / Hash |
+   |----------|-------------|----------------|-------------|
+   | Ethereum |        3.18 | 0.0737 TH      | 4.31 E-11   |
+   | Monero   |       0.049 | 0.2808 MH      | 1.7 E-7     |
+
+  hashing cost of Monero vs Ethereum = 3944 times.
