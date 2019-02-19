@@ -38,7 +38,9 @@
 
   - Summary
 
-
+    |                           | Bitmark | Ethereum |
+    |------------------------------------------------|
+    | cost of 1000 hashes (USD) |    4E-3 |   9.0E-9 |
 
 * Market Comparison
 
