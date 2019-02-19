@@ -51,7 +51,7 @@
 
    |          | Price (BTC) | Hash (per day) | Cost / Hash |
    |----------|-------------|----------------|-------------|
-   | Ethereum |        3.18 | 0.0737 TH      | 4.31 E-11   |
    | Monero   |       0.049 | 0.2808 MH      | 1.7 E-7     |
+   | Ethereum |        3.18 | 0.0737 TH      | 4.31 E-11   |
 
   hashing cost of Monero vs Ethereum = 3944 times.
