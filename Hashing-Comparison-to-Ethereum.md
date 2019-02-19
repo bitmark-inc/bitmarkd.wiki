@@ -24,7 +24,7 @@
 
     Refer from [this page](https://f-a.nz/gist/ethereum-gpu-mining-on-aws-ec2-in-2017/)
 
-    AWS EC2 instance type: p3.16xlarge
+    AWS EC2 instance type: `p3.16xlarge`
 
     Date: 2018/1/31
 
