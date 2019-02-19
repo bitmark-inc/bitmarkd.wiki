@@ -34,7 +34,11 @@
 
     Monthly revenue: $ 2,009
 
-  Hash Rate: 724.64 MH / second
+    Hash Rate: 724.64 MH / second
+
+  - Summary
+
+
 
 * Market Comparison
 
