@@ -9,7 +9,34 @@
 
   The first term is about how much money it takes to generate a hash, it's a more complex situation. Once a machine and algorithm is decided, the time to generate a hash is probably within a small a range. If the machine is running on AWS or other cloud platform, then cost of generating each hash can be computed.
 
-* Comparison
+* Manual Hashing Comparison
+
+- Bitmark Hashing
+
+  [reference code for hash generation](https://gist.github.com/jamieabc/e1e973a8b330e4f062e5f3f31939c7b7)
+
+  | EC2 Type    | Hardware Spec          | Cost USD/s | 1000 H time(s) | Exec Cost |
+  |-------------|------------------------|------------|----------------|-----------|
+  | t2.xlarge   | 8 cores 2.3G, 16G mem  |      0.073 |            170 |      12.4 |
+  | c5d.4xlarge | 16 cores 3.0G, 32G mem |     0.2863 |             60 |      17.2 |
+
+- Ethereum
+
+  Refer from this page
+
+  AWS EC2 instance type: p3.16xlarge
+
+  Date: 2018/1/31
+
+  GPU: 8x Nvidia Tesla V100 (5,120 CUDA cores)
+
+  Monthly cost: $ 17,625
+
+  Monthly revenue: $ 2,009
+
+  Hash Rate: 724.64 MH / second
+
+* Market Comparison
 
   Use this [website](https://www.nicehash.com) as open market price benchmark.
 
