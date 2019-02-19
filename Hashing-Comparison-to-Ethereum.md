@@ -3,7 +3,7 @@
   For blockchain attacks like common 51% attack, it depend on hashing power, more likely to say hashes generate in an amount of time. To consider cost of an attack, the factors may look like following:
 `f(cost to generate a hash, probability a hash be accepted)`.
 
-  The first and second term is somehow independent, cost to generate a hash has no impact at the moment of probability hash accepted, however, if hashes generated too fast or too slow, then next time probability might be decreased or increased. But when seeing the moment of generating a hash, these two terms can be viewed as independent to each other.
+  The first and second term is somehow independent, cost to generate a hash has no impact to hash accepted probability, however, if hashes generated too fast or too slow, then next time probability might be decreased or increased. When viewing the moment of generating a hash, these two terms can be viewed as independent to each other.
 
   A hash outcome cannot be predicted, it is only known after hash is calculated, `difficulty` is an index to adjust how likely a hash can be accepted, which is the second term in function.
 
