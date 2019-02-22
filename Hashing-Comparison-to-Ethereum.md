@@ -17,8 +17,25 @@
 
     | EC2 Type    | Hardware Spec          | Machine Cost (USD/hour) | Time of 1000 H(s) | Hash Cost (USD) |
     |-------------|------------------------|-------------------------|-------------------|-----------------|
-    | t2.xlarge   | 8 cores 2.3G, 16G mem  |                0.073    |               170 |          3.4E-3 |
-    | c5d.4xlarge | 16 cores 3.0G, 32G mem |               0.2863    |                60 |          4.7E-3 |
+    | t2.xlarge   | 8 cores 2.3G, 16G mem  |                0.243    |               170 |           0.011 |
+    | c5d.4xlarge | 16 cores 3.0G, 32G mem |                0.976    |                60 |           0.016 |
+
+    Currently Bitmarkd hashing difficulty is 1, which means possibly a hash accepted is
+
+    ```
+      2^248 / 2^256 = 2^-8
+    ```
+
+    Statistically speaking, every 256 hashes generated will contain 1 valid hash.
+
+    Now recorderd runs with 120 H/s, which means that another 120 H/s is needed for 51% attack.
+
+    From data above, 1000 hashes in 60 seconds stands for 16 H/s, in other words, rent 10 c5d.4xlage
+    instances running hashing parallelly provides 160 H/s, enough for 51% attack.
+
+    The cost for each c5d.4xlarge is 0.976 USD/hour, rent 10 instances cost about 10 USD/hour.
+
+    In cap, when current hashing power is X H/s, the cost for 51% attack is roughly ~Max(X/16, 1)~ USD/hour.
 
   - Ethereum
 
