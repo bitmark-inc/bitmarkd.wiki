@@ -35,7 +35,7 @@
 
     The cost for each c5d.4xlarge is 0.976 USD/hour, rent 10 instances cost about 10 USD/hour.
 
-    In cap, when current hashing power is X H/s, the cost for 51% attack is roughly ~Max(X/16, 1)~ USD/hour.
+    In cap, when current hashing power is X H/s, the cost for 51% attack is roughly `Max(X/16, 1)` USD/hour.
 
   - Ethereum
 
