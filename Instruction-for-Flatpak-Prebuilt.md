@@ -17,6 +17,15 @@ In order to use `flatpak` on Linux distribution, please install it first. Follow
 
   Download flatpak files from s3: [bitmarkd](https://s3-ap-northeast-1.amazonaws.com/bitmarkd-flatpak/bitmarkd.flatpak) and [recorderd](https://s3-ap-northeast-1.amazonaws.com/bitmarkd-flatpak/recorderd.flatpak)
 
+  If there's any previous installed bitmarkd or recorded, please remove it first
+
+  ```
+  flatpak uninstall com.bitmark.bitmarkd
+  flatpak uninstall com.bitmark.recorderd
+  ```
+
+Then use following command to reinstall new one
+
   ```
   flatpak install --user bitmarkd.flatpak
   flatpak install --user recorderd.flatpak
