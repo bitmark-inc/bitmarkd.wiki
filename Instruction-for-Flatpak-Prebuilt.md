@@ -40,13 +40,13 @@ Then use following command to reinstall new one
   For first time start program (or any certificate has not been generated), execute program by:
 
   ```
-  flatpak run com.bitmark.bitmarkd run.sh --init
-  flatpak run com.bitmark.recorderd run.sh --init
+  flatpak run com.bitmark.bitmarkd --init
+  flatpak run com.bitmark.recorderd --init
   ```
 
   If the certificate has been generated, use following commands to execute:
 
   ```
-  flatpak run com.bitmark.bitmarkd run.sh
-  flatpak run com.bitmark.recorderd run.sh
+  flatpak run com.bitmark.bitmarkd
+  flatpak run com.bitmark.recorderd
   ```
