@@ -37,7 +37,7 @@ Then use following command to reinstall new one
 
   `bitmard.conf` should be placed at `bitmarkd-data`, and `recorderd.conf` should be placed at `recorderd-data`.
 
-  For first time start program (or any certificate has not been generated), execute program by:
+  For first time start program (or any certificate has not been generated), execute program in directory `bitmarkd-data` or `recorded-data`:
 
   ```
   flatpak run com.bitmark.bitmarkd --init
