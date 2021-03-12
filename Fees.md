@@ -4,3 +4,4 @@
 * A transfer costs double an issue fee and payment is split
     * to the issue block owner
     * to block owner of previous transfer
+* [Issue Fees in this code](<https://github.com/bitmark-inc/bitmarkd/blob/master/currency/fees.go>)
