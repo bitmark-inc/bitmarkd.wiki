@@ -2,7 +2,7 @@ Below is a complete document that details the Bitmark blockchain archival proces
 
 ---
 
-# Bitmark Blockchain Archival Process Documentation
+# Bitmark Blockchain Archival
 
 ## Introduction
 
